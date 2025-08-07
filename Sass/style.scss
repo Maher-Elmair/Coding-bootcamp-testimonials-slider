@@ -1,0 +1,313 @@
+// import file to font app
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&display=swap");
+
+// import file to media cwery
+@import "_breakpoints.scss";
+
+// import create Custom-Scrollbars-&-Selection-color
+@import "_Custom-Scrollbars-&-Selection-color.scss";
+
+// import containerScreen
+@import "_containerScreen.scss";
+/*! start variables*/
+
+$colorNormal: #ffffff;
+$colorHeading: #48556a;
+$colorSubheading: #787887;
+
+/*! end variables*/
+/*! start Global Rules*/
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  font-family: "Inter", sans-serif;
+}
+
+/*! end Global Rules*/
+/*! start code */
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-direction: column;
+  height: 100vh;
+}
+.app {
+  .bg-content {
+    position: fixed;
+    width: 60%;
+    bottom: 0;
+    left: 0;
+    transform: translate(0%, 0%);
+    z-index: -100;
+  }
+  .bg {
+    margin: auto;
+    width: fit-content;
+    position: fixed;
+    top: 0;
+    left: 0;
+    transform: translate(30%, 36%);
+    .bg-img {
+      width: 80%;
+      float: right;
+      transform: translate(20%, -20%);
+    }
+    .bg-text {
+      float: left;
+      width: 15%;
+      transform: translate(0%, 60%);
+    }
+  }
+  .slider-container {
+    transform: translate(0%, 40%);
+    .slide-number {
+      display: none;
+      position: absolute;
+      left: 10px;
+      top: 10px;
+      background-color: rgba(0, 0, 0, 0.6);
+      color: #fff;
+      padding: 5px 10px;
+      font-size: 12px;
+      z-index: 2;
+      border-radius: 6px;
+    }
+    .slice {
+      opacity: 0;
+      transition: opacity 1s;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      .text {
+        z-index: 1;
+        width: 64%;
+        transform: translate(0%, 80%);
+        p {
+          line-height: 1.4;
+          font: {
+            size: 30px;
+            weight: 300;
+          }
+        }
+        span {
+          margin: 20px auto;
+          width: 100%;
+          display: flex;
+          align-items: center;
+          justify-content: flex-start;
+          gap: 20px;
+          p:first-child {
+            font: {
+              size: 20px;
+              weight: 700;
+            }
+          }
+          p:last-child {
+            font: {
+              size: 20px;
+              weight: 300;
+            }
+            color: $colorSubheading;
+          }
+        }
+      }
+      img {
+        border-radius: 5px;
+        width: 470px;
+        z-index: -1;
+        box-shadow: 5px 20px 40px -15px $colorHeading;
+        position: absolute;
+        top: 30%;
+        right: 0;
+      }
+    }
+    .active {
+      opacity: 1;
+      display: flex;
+    }
+  }
+  .slider-controls {
+    display: flex;
+    align-items: center;
+    border-radius: 40px;
+    width: 100px;
+    overflow: hidden;
+    position: absolute;
+    bottom: 25%;
+    right: 40%;
+    transform: translate(50%, 50%);
+    background-color: $colorNormal;
+    color: $colorHeading;
+    box-shadow: 0 1px 20px -4px $colorHeading;
+    .prev,
+    .next {
+      color: $colorHeading;
+      text-align: center;
+      cursor: pointer;
+      padding: 15px 20px;
+      user-select: none;
+      font: {
+        size: 18px;
+        weight: 700;
+      }
+    }
+    .prev {
+      float: left;
+    }
+    .next {
+      float: right;
+    }
+    .disabled {
+      opacity: 0.5;
+      cursor: no-drop;
+    }
+  }
+  @include media("<=999px") {
+    .bg {
+      .bg-img {
+        width: 550px;
+        transform: translate(10%, 0%);
+      }
+      .bg-text {
+        transform: translate(-66%, 76%);
+      }
+    }
+    .slider-container .slice {
+      .text {
+        width: 60%;
+        transform: translate(0%, 40%);
+      }
+      img {
+        width: 400px;
+      }
+    }
+    .slider-controls {
+      bottom: 28%;
+      right: 40%;
+    }
+  }
+  @include media("<=tablet") {
+    .bg {
+      transform: translate(-0%, 4%);
+      .bg-img {
+        width: 540px;
+        float: inherit;
+        transform: translate(0%, 0%);
+      }
+      .bg-text {
+        width: fit-content;
+        transform: translate(280%, 500%);
+      }
+    }
+    .slider-container {
+      .slice {
+        .text {
+          width: auto;
+          text-align: center;
+          transform: translate(0%, 240%);
+          p {
+            font-size: 20px;
+          }
+          span {
+            justify-content: center;
+            gap: 8px;
+            flex-direction: column;
+            margin: 10px auto;
+          }
+        }
+        img {
+          width: 400px;
+          top: 0;
+          transform: translate(-6%, 0%);
+        }
+      }
+      .active {
+        flex-direction: column;
+      }
+    }
+    .slider-controls {
+      bottom: 45%;
+      right: 45%;
+    }
+  }
+  @include media("<=500px") {
+    .bg .bg-text {
+      transform: translate(200%, -50%);
+    }
+    .slider-container .slice {
+      .text {
+        transform: translate(0%, 200%);
+      }
+      img {
+        width: 380px;
+        transform: translate(-4%, 0%);
+      }
+    }
+    .slider-controls {
+      bottom: 41%;
+      right: 48%;
+    }
+  }
+  @include media("<=440px") {
+    .bg {
+      .bg-img {
+        width: 360px;
+      }
+      .bg-text {
+        transform: translate(120%, 0%);
+      }
+    }
+    .slider-container {
+      transform: translate(0%, 10%);
+      .slice {
+        .text {
+          transform: translate(0%, 150%);
+        }
+        img {
+          width: 300px;
+        }
+      }
+    }
+    .slider-controls {
+      bottom: 59%;
+      right: 50%;
+    }
+  }
+}
+/*! start Attribution */
+.attribution {
+  color: $colorHeading;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 20px 0;
+  text-align: center;
+  width: -webkit-fill-available;
+  a {
+    font-size: smaller;
+    text-decoration: none;
+    color: $colorSubheading;
+    text-transform: capitalize;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+    &:hover::after {
+      font-family: "Font Awesome 6 Free";
+      font-weight: 600;
+      content: "\f0a9";
+      font-size: 14px;
+      padding: 0 8px;
+    }
+  }
+}
+/*! end Attribution */
+/*! end code */
